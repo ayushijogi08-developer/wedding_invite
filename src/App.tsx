@@ -89,7 +89,6 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <Preloader />
 
       {/* Desktop full-bleed floral backdrop + soft vignette framing the 430px invite column */}
       <div className="relative min-h-[100svh] bg-gradient-to-br from-blush/35 via-cream to-blush/30 text-brown">
