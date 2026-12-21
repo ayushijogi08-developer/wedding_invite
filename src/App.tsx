@@ -4,7 +4,7 @@ import { Languages } from 'lucide-react';
 import { useInvite, useInviteLang } from './data/useInvite';
 import { ASSETS } from './data/assets';
 import { ambientAudio } from './utils/ambientMusic';
-import { Preloader } from './components/Preloader';
+
 import { CoverOpen } from './components/CoverOpen';
 import { Petals } from './components/Petals';
 import { GoldenSparkles } from './components/GoldenSparkles';
