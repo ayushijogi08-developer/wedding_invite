@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background-color: #FFF8EE;
+    color: #5A3E36;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100svh;
+    position: relative;
+    background: linear-gradient(180deg, #FFF8EE 0%, #FBE9DF 100%);
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 56px;
+  }
+}
+
+/* Subtle cotton stationery paper grain */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Luxury antique gold foil text gradient with 4s shine sweep */
+@keyframes goldShine {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.gold-foil {
+  display: inline-block;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0.08em 0.12em;
+  margin: -0.08em -0.12em;
+  background: linear-gradient(135deg, #5E4210, #A8801F, #D4AC52, #8C6518, #5E4210);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 0 4px rgba(255, 248, 238, 0.9));
+}
+
+.gold-foil-deep {
+  display: inline-block;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: linear-gradient(135deg, #5E4210, #A8801F, #D9B25A, #8C6518, #5E4210);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 0 3px rgba(255, 248, 238, 0.95));
+}
+
+.gold-foil-shine {
+  animation: none;
+}
+
+/* Fine double-hairline stationery border */
+.stationery-frame {
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 162, 75, 0.35),
+    inset 0 0 0 5px #FFF8EE,
+    inset 0 0 0 6px rgba(201, 162, 75, 0.16);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF8EE;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 75, 0.45);
+  border-radius: 9999px;
+}
+
+@keyframes gentleSway {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.floral-side-sway {
+  animation: gentleSway 7s ease-in-out infinite;
+}
+
+/* Smooth top/bottom 12% dissolve on section backgrounds */
+.section-bg-blend {
+  -webkit-mask-image: linear-gradient(to bottom,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%);
+  mask-image: linear-gradient(to bottom,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .floral-side-sway,
+  .gold-foil-shine {
+    animation: none;
+  }
+}
+
+html {
+  scrollbar-gutter: stable;
+}
