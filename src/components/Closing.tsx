@@ -1,18 +1,18 @@
 import { Share2, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { getWeddingDateParts } from '../data/invite';
 import { useInvite } from '../data/useInvite';
 import { ASSETS } from '../data/assets';
 import { OrnamentDivider } from './OrnamentDivider';
 
 export function Closing() {
   const INVITE_DATA = useInvite();
-  const { fullLabel } = getWeddingDateParts(INVITE_DATA.countdownTargetIso);
 
   const handleShareWhatsApp = () => {
-    const pageUrl = typeof window !== 'undefined' ? window.location.href : '';
-    const message = `With the blessings of our families, you are warmly invited to the wedding of ${INVITE_DATA.groom} & ${INVITE_DATA.bride} on ${fullLabel} in ${INVITE_DATA.city}. View invitation: ${pageUrl}`;
-    const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    const pageUrl =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}${window.location.pathname}`
+        : 'https://royal-wedding-invitation-beta-nine.vercel.app';
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(pageUrl)}`;
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   };
 
