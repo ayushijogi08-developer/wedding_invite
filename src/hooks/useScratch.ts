@@ -102,8 +102,8 @@ export function useScratch(revealThreshold = 55) {
     if (!canvas) return { x: 0, y: 0 };
     const rect = canvas.getBoundingClientRect();
     return {
-      x: clientX - rect.left,
-      y: clientY - rect.top,
+      x: (clientX - rect.left) * (CANVAS_SIZE / rect.width),
+      y: (clientY - rect.top) * (CANVAS_SIZE / rect.height),
     };
   };
 

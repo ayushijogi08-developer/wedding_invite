@@ -47,6 +47,30 @@ export function App() {
     };
   }, [phase]);
 
+  // Desktop: shrink any section content that is taller than the screen
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main) return;
+    const fit = () => {
+      const desktop = window.matchMedia('(min-width: 1024px) and (min-height: 500px)').matches;
+      main
+        .querySelectorAll<HTMLElement>(':scope > :is(section, footer):not(#top) > .relative.z-10')
+        .forEach((el) => {
+          el.style.zoom = '';
+          if (desktop) el.style.zoom = String(Math.min(1, (window.innerHeight - 32) / el.offsetHeight));
+        });
+    };
+    const observer = new MutationObserver(fit);
+    observer.observe(main, { childList: true, subtree: true });
+    window.addEventListener('resize', fit);
+    document.fonts.ready.then(fit);
+    fit();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', fit);
+    };
+  }, []);
+
   // Layered parallax: dynamically import GSAP when phase === "opened"
   useEffect(() => {
     if (phase !== 'opened' || !mainRef.current) return;

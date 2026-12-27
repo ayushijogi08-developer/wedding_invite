@@ -1,11 +1,20 @@
-import { Sparkles } from 'lucide-react';
+import { Share2, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { getWeddingDateParts } from '../data/invite';
 import { useInvite } from '../data/useInvite';
 import { ASSETS } from '../data/assets';
 import { OrnamentDivider } from './OrnamentDivider';
 
 export function Closing() {
   const INVITE_DATA = useInvite();
+  const { fullLabel } = getWeddingDateParts(INVITE_DATA.countdownTargetIso);
+
+  const handleShareWhatsApp = () => {
+    const pageUrl = typeof window !== 'undefined' ? window.location.href : '';
+    const message = `With the blessings of our families, you are warmly invited to the wedding of ${INVITE_DATA.groom} & ${INVITE_DATA.bride} on ${fullLabel} in ${INVITE_DATA.city}. View invitation: ${pageUrl}`;
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <footer
@@ -53,6 +62,17 @@ export function Closing() {
         <p className="text-[clamp(15px,4.2vw,17px)] leading-[1.55] text-[#4A2E27]">
           {INVITE_DATA.familyList}
         </p>
+
+        <div className="pt-2">
+          <button
+            type="button"
+            onClick={handleShareWhatsApp}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold/60 bg-gradient-to-r from-coral to-rose px-5 py-[clamp(9px,1.6svh,12px)] font-display text-xs uppercase tracking-[0.2em] text-cream shadow-seal transition hover:brightness-105"
+          >
+            <Share2 className="h-4 w-4 text-cream" />
+            {INVITE_DATA.ui.shareOnWhatsApp}
+          </button>
+        </div>
 
         <OrnamentDivider className="py-1" />
 
